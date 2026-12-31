@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Talca y Puerto Montt, el satélite casi no ve los cambios dentro de una ciudad · Nadir</title>
+<meta name="description" content="En Temuco y Padre Las Casas, dos estaciones a 4,5 km miden 18 y 37 microgramos de partículas finas. El satélite les da 22 a las dos.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B1A2E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/nadir.css">
+<style>
+.titular h1 { font-size: clamp(2.1rem, 1.2rem + 3.2vw, 4rem); max-width: 21ch; line-height: 1.04; }
+article { max-width: 46rem; margin-inline: auto; }
+.claro article p, .claro article dd, .claro article li { max-width: none; }
+.mas p, .mas li, .hallazgos dd, .pie-fig { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.particulas { background: var(--hoja); padding: clamp(1rem, 3vw, 2rem); margin: 1rem 0 0; }
+.particulas h2 { margin: 0 0 1rem; }
+.modo { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--noche); }
+.particulas button { font: inherit; min-height: 44px; padding: .5rem .8rem; background: var(--hoja); color: var(--noche); border: 0; cursor: pointer; }
+.modo button[aria-pressed="true"], .lugares button[aria-pressed="true"] { background: var(--noche); color: #fff; }
+.cuadros { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 2vw, 1.5rem); margin-top: 1rem; }
+.cuadros canvas { display: block; width: 100%; aspect-ratio: 1; background: linear-gradient(#DCEBF3, #F3F6F8); }
+.cuadros p { margin: 0; }
+.valor { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem); font-weight: 600; line-height: 1.1; padding-top: .5rem; font-variant-numeric: tabular-nums; }
+.est { color: var(--tinta-2); line-height: 1.3; }
+.lee { font-weight: 500; font-size: 1.15rem; line-height: 1.4; margin: 1rem 0; min-height: 2.8em; }
+.lugares { display: flex; flex-wrap: wrap; gap: .5rem; }
+.lugares button { border: 1px solid var(--noche); }
+.pie-fig { color: var(--tinta-2); font-size: .9rem; margin: 1rem 0 0; }
+.hallazgos { margin: 2.5rem 0; }
+.hallazgos div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; align-items: baseline; border-top: 1px solid var(--linea); padding: 1.1rem 0; }
+.hallazgos dt { font-size: 2.6rem; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.hallazgos div:last-child dt { font-size: 1.7rem; }
+.hallazgos dd { margin: 0; }
+.mas { border-top: 1px solid var(--noche); }
+.mas:last-child { border-bottom: 1px solid var(--noche); }
+.mas summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: .9rem 0; }
+.mas p { margin: 0 0 1rem; }
+.mas ul { padding-left: 1.1rem; margin: 0 0 1rem; }
+@media (max-width: 560px) { .hallazgos div { grid-template-columns: 1fr; gap: .4rem; } }
+</style>
+</head>
+<body class="interior">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="campo oscuro">
+<header class="barra">
+  <a class="marca" href="../index.html"><img src="../img/nadir-sello-negativo.svg" alt="Nadir, inicio" width="132" height="40"></a>
+  <nav aria-label="Principal"><ul><li><a href="../index.html">Inicio</a></li><li><a href="../casos.html">Casos</a></li><li><a href="../metodo.html">Fuentes y método</a></li><li><a href="../bitacora.html" aria-current="page">Bitácora</a></li><li><a href="../acerca.html">Acerca de</a></li></ul></nav>
+</header>
+<section class="titular ancho"><h1>Entre Talca y Puerto Montt, el satélite casi no ve los cambios dentro de una ciudad</h1><p>En Temuco y Padre Las Casas, dos estaciones a 4,5 km miden 18 y 37 microgramos de partículas finas. El satélite les da 22 a las dos.</p></section>
+</div>
+<main id="contenido">
+
+<div class="claro ancho-completo"><div class="ancho texto-largo">
+<article>
+  <p><a href="../bitacora.html">Volver a la bitácora</a></p>
+  <p class="fecha"><time datetime="2026-12-29">29 de diciembre de 2026</time></p>
+  <div class="particulas" id="particulas">
+    <h2 id="pregunta">¿Cuántas partículas finas hay en el aire?</h2>
+    <div class="modo" role="group" aria-label="Qué se muestra"><button type="button" data-m="1" aria-pressed="true">Lo que mide la estación</button><button type="button" data-m="2" aria-pressed="false">Lo que estima el satélite</button></div>
+    <div class="cuadros"><div><canvas aria-hidden="true"></canvas><p class="valor"></p><p class="est"></p></div><div><canvas aria-hidden="true"></canvas><p class="valor"></p><p class="est"></p></div></div>
+    <p class="lee" aria-live="polite"></p>
+    <div class="lugares" role="group" aria-label="Ciudad"></div>
+    <p class="pie-fig">Un punto es un microgramo de MP2,5 por metro cúbico, promedio de 2019 a 2021. De cada ciudad se muestra el par de estaciones con más diferencia. Estimación de SatPM V6.</p>
+    <noscript><p>Las estaciones miden 17,6 en Ñielol y 37,1 en Padre Las Casas II. El satélite estima 21,8 y 21,9.</p></noscript>
+  </div>
+  <dl class="hallazgos">
+    <div><dt>24</dt><dd>estaciones del sur superan los 20 microgramos, el valor de la norma anual. El satélite reconoce entre 8 y 12, según el producto.</dd></div>
+    <div><dt>53 %</dt><dd>de la variación en el sur ocurre dentro de una misma ciudad. En el resto del país es el 5 %, y ahí el satélite se parece mucho más a las estaciones.</dd></div>
+    <div><dt>Sin causa</dt><dd>comprobada. No encontré un estudio que explique la falla en el sur de Chile. Por ahora, el <a href='../contaminantes-mediciones/aire/'>mapa de aire</a> muestra solo lo que miden las estaciones.</dd></div>
+  </dl>
+  <details class="mas"><summary>Detalle y límites</summary>
+  <p><b>Qué comparé.</b> Tres estimaciones por satélite con 91 estaciones, de 2019 a 2021. La correlación dice cuánto se parecen, y 1 es lo máximo. En el resto del país va de 0,81 a 0,96. Entre Talca y Puerto Montt va de −0,04 a 0,33.</p>
+  <p><b>Dentro de las ciudades.</b> Hay 50 pares de estaciones a 10 km o menos, la mayoría en el Gran Concepción. La diferencia típica es de 6,7 microgramos en lo medido y de 0,5 a 2,0 en lo estimado.</p>
+  <p><b>Lo que ya se sabía de Temuco.</b> Un muestreo en 40 lugares de Temuco, entre 2017 y 2018, encontró esos contrastes en terreno. Nueve de cada diez muestras tenían entre 0,7 y 2,1 veces lo que medía la estación central, y los lugares se parecían entre sí hasta unos 3 km. Ese estudio atribuye a la leña cerca del 90 % de las emisiones de la ciudad.</p>
+  <p><b>No es lo único que falla.</b> Al promediar las estaciones de cada área urbana, la correlación llega como máximo a 0,49. Las nubes son una posibilidad que no comprobé. En San Francisco, tomarlas en cuenta cambió el mapa de MP2,5 estimado.</p>
+  <p><b>Límites.</b> Una estación mide un punto y el satélite promedia cerca de un kilómetro. Además, los tres productos se ajustan con mediciones en tierra y no comprobé si incluyen las chilenas. Si las incluyen, el resultado los favorece.</p>
+  </details>
+  <details class="mas"><summary>Fuentes</summary>
+  <ul>
+    <li><a href="https://github.com/Nadir-Observatorio/contaminantes-mediciones/tree/main/satelite">Comparación completa</a>, con las tablas y el código.</li>
+    <li>Mediciones del <a href="https://sinca.mma.gob.cl/">Sistema de Información Nacional de Calidad del Aire</a>, Ministerio del Medio Ambiente. Parte de los años no está validada. Solo con los validados, la parte dentro de las ciudades es el 55 % y la correlación entre áreas urbanas llega a 0,71.</li>
+    <li>LGHAP v2, <a href="https://doi.org/10.5194/essd-16-2425-2024">Bai y otros, 2024</a>, CC BY 4.0.</li>
+    <li>SatPM V6.GL.03, <a href="https://doi.org/10.1021/acsestair.3c00054">Shen y otros, 2024</a>, y SatPM V5.GL.07.02, <a href="https://doi.org/10.1021/acs.est.1c05309">van Donkelaar y otros, 2021</a>, CC BY 4.0.</li>
+    <li>Muestreo en Temuco, <a href="https://doi.org/10.1016/j.atmosenv.2022.119529">Quinteros y otros, 2023</a>.</li>
+    <li>Nubes y estimación por satélite, <a href="https://doi.org/10.3390/ijerph14101244">Belle y otros, 2017</a>.</li>
+  </ul></details>
+</article>
+</div></div>
+
+</main>
+<script>
+(() => {
+  const C = [{"c":"Temuco y Padre Las Casas","km":4.5,"e":[["Ñielol",17.6,21.8],["Padre Las Casas II",37.1,21.9]]},{"c":"Los Ángeles","km":3.4,"e":[["Los Ángeles Oriente",14.1,19.7],["21 de Mayo",27.9,20.6]]},{"c":"Hualpén","km":1.2,"e":[["Hualpén Price",12.4,16.4],["JUNJI",25.7,16.0]]},{"c":"Chillán","km":2.4,"e":[["INIA, Chillán",16.1,19.9],["Purén",28.8,20.2]]},{"c":"Talca","km":5.2,"e":[["Universidad de Talca",16.5,20.2],["La Florida",26.7,19.8]]}], caja = document.getElementById("particulas"), lienzos = [...caja.querySelectorAll("canvas")], F = v => v.toFixed(1).replace(".", ","), quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let c = 0, m = 1, vista = [0, 0], reloj;
+  // Lugares fijos y separados para los puntos, iguales en los dos cuadros
+  const P = []; for (let s = 7; P.length < 48;) {const r = () => (s = s * 16807 % 2147483647) / 2147483647; let mejor, lejos = -1; for (let k = 0; k < 60; k++) {const q = [.06 + .88 * r(), .06 + .88 * r()], d = Math.min(2, ...P.map(p => Math.hypot(p[0] - q[0], p[1] - q[1]))); if (d > lejos) {lejos = d; mejor = q}} P.push(mejor)}
+  function dibujar() {
+    lienzos.forEach((l, i) => {
+      const w = l.clientWidth, d = devicePixelRatio || 1, g = l.getContext("2d"); l.width = l.height = w * d; g.scale(d, d); g.fillStyle = m === 1 ? "#8C2F1B" : "#0A7FA3";
+      P.forEach(([x, y], k) => {const t = Math.max(0, Math.min(1, vista[i] - k)); if (t) {g.beginPath(); g.arc(x * w, y * w, w * .037 * t, 0, 7); g.fill()}});
+    });
+  }
+  function mover() {
+    const meta = C[c].e.map(e => Math.round(e[m])), de = [...vista], t0 = performance.now(); cancelAnimationFrame(reloj);
+    const paso = t => {const p = quieto ? 1 : Math.min(1, Math.max(0, (t - t0) / 700)), q = 1 - (1 - p) ** 3; vista = meta.map((v, i) => de[i] + (v - de[i]) * q); dibujar(); if (p < 1) reloj = requestAnimationFrame(paso)}; paso(t0);
+  }
+  function poner() {
+    const o = C[c], [a, b] = o.e, dif = Math.abs(b[m] - a[m]);
+    caja.querySelectorAll(".valor").forEach((e, i) => e.textContent = F(o.e[i][m])); caja.querySelectorAll(".est").forEach((e, i) => e.textContent = o.e[i][0]);
+    caja.querySelector(".lee").textContent = m === 1 ? `Están a ${F(o.km)} km y miden ${F(dif)} microgramos de diferencia.` : `Con el satélite, la diferencia baja de ${F(b[1] - a[1])} a ${F(dif)} microgramos.`;
+    caja.querySelectorAll("[data-m]").forEach(e => e.setAttribute("aria-pressed", +e.dataset.m === m)); caja.querySelectorAll("[data-c]").forEach(e => e.setAttribute("aria-pressed", +e.dataset.c === c)); mover();
+  }
+  caja.querySelector(".lugares").innerHTML = C.map((o, i) => `<button type="button" data-c="${i}">${o.c}</button>`).join("");
+  caja.addEventListener("click", e => {const b = e.target.closest("button"); if (!b) return; if (b.dataset.m) m = +b.dataset.m; else c = +b.dataset.c; poner()});
+  addEventListener("resize", dibujar); poner();
+})();
+</script>
+<footer class="pie oscuro">
+  <div class="ancho">
+    <img src="../img/nadir-sello-negativo.svg" alt="" width="106" height="32">
+    <p>Código con licencia MIT. Cada capa de datos conserva la licencia de su fuente, indicada en su ficha.</p>
+    <p><a href="https://github.com/Nadir-Observatorio">Nadir en GitHub</a> · <a href="mailto:nadir.observatorio@gmail.com">nadir.observatorio@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
