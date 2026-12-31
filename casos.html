@@ -11,6 +11,13 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/nadir.css">
+<style>
+.tarjeta-caso.medidos { align-items: start; }
+.serie { list-style: none; margin: 0; padding: 0; }
+.serie li { padding: .55rem 0; border-top: 1px solid var(--linea); color: var(--tinta-2); max-width: none; }
+.serie li:first-child { border-top: 0; padding-top: 0; }
+.serie a { display: block; font-weight: 500; }
+</style>
 </head>
 <body class="interior">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -76,6 +83,45 @@
       <p class="lectura">de la población, 429.400 personas, vive a más de 15 minutos a pie del punto más cercano, sea sucursal, cajero o Caja Vecina.</p>
       <p class="enlaces"><a href="https://nadir-observatorio.github.io/exclusion-desiertos-financieros/visor/">Mapa interactivo</a> · <a href="https://github.com/Nadir-Observatorio/exclusion-desiertos-financieros">Código y método</a></p>
     </div>
+  </li>
+</ul>
+
+<h2 class="linea">Contaminantes</h2>
+<ul class="lista-casos">
+  <li class="tarjeta-caso">
+    <img class="contener" src="img/contaminantes-so2.png" alt="Lámina con el mapa de Chile recostado, el norte a la izquierda, y círculos según las toneladas de dióxido de azufre declaradas en 2025. Los mayores están en Calama, Antofagasta, Catemu y Machalí" loading="lazy">
+    <div>
+      <h2>Contaminantes en Chile</h2>
+      <p class="donde">Todo el país · aire, suelos y residuos, mar y aguas, ruido y luz nocturna</p>
+      <p>¿Qué fuentes de contaminación están registradas en cada lugar y cuánta gente vive cerca?</p>
+      <p class="cifra">65,1 %</p>
+      <p class="lectura">de la población, 11.856.407 personas, vive dentro de una zona que el Estado declaró saturada por contaminación del aire, según la capa de 2023.</p>
+      <p class="nota">Vivir cerca de una fuente registrada no prueba exposición ni daño.</p>
+      <p class="enlaces"><a href="contaminantes-fuentes/">Abrir el mapa interactivo</a> · <a href="https://github.com/Nadir-Observatorio/contaminantes-fuentes">Código y datos</a></p>
+    </div>
+  </li>
+  <li class="tarjeta-caso medidos">
+    <div>
+      <h2>Contaminantes medidos</h2>
+      <p class="donde">Todo el país · aire, ruido, relaves, pozos, ríos, lagos y mar</p>
+      <p>¿Qué se ha medido en cada lugar y cómo cambió con los años?</p>
+      <p>También puedes buscar tu comuna y ver qué se ha medido ahí, qué no y a quién acudir.</p>
+      <p class="enlaces"><a href="contaminantes-mediciones/">Abrir los doce mapas</a> · <a href="contaminantes-mediciones/tu-comuna/">Buscar tu comuna</a> · <a href="https://github.com/Nadir-Observatorio/contaminantes-mediciones">Código y datos</a></p>
+    </div>
+    <ul class="serie">
+      <li><a href="contaminantes-mediciones/aire/">El aire en el tiempo</a> Partículas, dióxido de azufre y ozono en las estaciones de monitoreo, desde 1993.</li>
+      <li><a href="contaminantes-mediciones/ruido/">El ruido de la calle</a> Lo que miden 17 estaciones de seis zonas urbanas, hora a hora.</li>
+      <li><a href="contaminantes-mediciones/viento-y-sol/">Viento y sol</a> Centrales eólicas y solares, quién vive cerca y sobre qué suelo están.</li>
+      <li><a href="contaminantes-mediciones/relaves/">Relaves y metales</a> Arsénico, plomo y otros metales, y quién vive cerca.</li>
+      <li><a href="contaminantes-mediciones/pozos/">El agua de los pozos</a> Arsénico y nitrato frente al máximo para beber.</li>
+      <li><a href="contaminantes-mediciones/rios/">Ríos, metales y sales</a> Doce medidas por cuenca, desde 1965.</li>
+      <li><a href="contaminantes-mediciones/mapocho-2026/">Mapocho 2026</a> Los derrames de Los Bronces, punto por punto.</li>
+      <li><a href="contaminantes-mediciones/celulosa/">Celulosa y río Cruces</a> Los cisnes, el agua y lo que descargan ocho plantas.</li>
+      <li><a href="contaminantes-mediciones/lagos/">Los lagos</a> Transparencia y fósforo, de norte a sur.</li>
+      <li><a href="contaminantes-mediciones/mar/">El mar</a> Bacterias fecales, amonio, cobre y descargas.</li>
+      <li><a href="contaminantes-mediciones/marea-roja/">Marea roja</a> Las microalgas del sur, de 2006 a 2025.</li>
+      <li><a href="contaminantes-mediciones/salmoneras/">Salmoneras y fondo marino</a> La condición del fondo bajo los centros de cultivo, de 2015 a 2024.</li>
+    </ul>
   </li>
 </ul>
 
